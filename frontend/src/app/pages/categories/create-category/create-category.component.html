@@ -1,0 +1,15 @@
+<h2>Create Category</h2>
+
+<form (ngSubmit)="createCategory()">
+  <label>
+    Name:
+    <input [(ngModel)]="name" name="name" required />
+  </label>
+
+  <div *ngIf="errorMessage" style="color:red">{{ errorMessage }}</div>
+
+  <button type="submit" [disabled]="loading">Create</button>
+  <button type="button" (click)="cancel()">Cancel</button>
+</form>
+
+<p *ngIf="loading">Creating category...</p>

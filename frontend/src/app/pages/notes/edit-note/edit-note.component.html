@@ -1,0 +1,25 @@
+<h2>Edit Note</h2>
+
+<form *ngIf="note" (ngSubmit)="updateNote()">
+  <label>
+    Title:
+    <input [(ngModel)]="note.title" name="title" />
+  </label>
+
+  <label>
+    Content:
+    <textarea [(ngModel)]="note.content" name="content"></textarea>
+  </label>
+
+  <label>
+    Archived:
+    <input type="checkbox" [(ngModel)]="note.archived" name="archived" />
+  </label>
+
+  <button type="submit" [disabled]="loading">Save</button>
+  <button type="button" (click)="cancel()">Cancel</button>
+</form>
+
+<ng-container *ngIf="loading && !note">
+  <p>Loading note...</p>
+</ng-container>

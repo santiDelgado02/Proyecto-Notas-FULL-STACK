@@ -1,0 +1,28 @@
+<h2>Categories</h2>
+<!-- Button to navigate to the create category page -->
+<button [routerLink]="['/categories/create']">Create Category</button>
+
+<ul>
+  <li *ngFor="let category of categories">
+    <!-- Display category name when not editing -->
+    <span *ngIf="!editMode[category.id]">{{ category.name }}</span>
+
+    <!-- Input for editing the category name -->
+    <input
+      *ngIf="editMode[category.id]"
+      [(ngModel)]="category.name"
+      placeholder="Category Name"
+    />
+
+    <!-- Edit button appears when not in edit mode -->
+    <button *ngIf="!editMode[category.id]" (click)="toggleEdit(category.id!)">Edit</button>
+
+    <!-- Save button appears when in edit mode -->
+    <button *ngIf="editMode[category.id]" (click)="updateCategory(category)">Save</button>
+    <button *ngIf="editMode[category.id]" (click)="cancel(category.id!)">Cancel</button>
+    
+
+    <!-- Delete button is always visible -->
+    <button (click)="deleteCategory(category.id!)">Delete</button>
+  </li>
+</ul>

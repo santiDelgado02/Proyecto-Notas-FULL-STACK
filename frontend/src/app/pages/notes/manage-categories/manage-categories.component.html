@@ -1,0 +1,31 @@
+<h2>Manage Categories for "{{ note.title }}"</h2>
+
+<!-- Assigned Categories -->
+<h3>Assigned Categories</h3>
+<ul *ngIf="assignedCategories.length; else noAssigned">
+  <li *ngFor="let cat of assignedCategories">
+    {{ cat.name }}
+    <button type="button" (click)="removeCategory(cat.id)">Remove</button>
+  </li>
+</ul>
+<ng-template #noAssigned>
+  <div>No categories assigned.</div>
+</ng-template>
+
+<!-- Available Categories -->
+<h3>Available Categories</h3>
+<ul *ngIf="availableCategories.length; else noAvailable">
+  <li *ngFor="let cat of availableCategories">
+    {{ cat.name }}
+    <button type="button" (click)="addCategory(cat.id)">Add</button>
+  </li>
+</ul>
+<ng-template #noAvailable>
+  <div>No available categories.</div>
+</ng-template>
+
+<!-- Back Button -->
+<button type="button" (click)="backToNotes()">Back to Notes</button>
+
+<div *ngIf="loading && !note">Loading...</div>
+<div *ngIf="errorMessage" style="color:red">{{ errorMessage }}</div>

@@ -1,0 +1,11 @@
+<h2>Create Note</h2>
+<form (ngSubmit)="createNote()">
+  <label>Title:</label>
+  <input [(ngModel)]="title" name="title" required />
+
+  <label>Content:</label>
+  <textarea [(ngModel)]="content" name="content" required></textarea>
+
+  <button type="submit">Create</button>
+  <button type="button" (click)="cancel()">Cancel</button>
+</form>

@@ -1,0 +1,30 @@
+server {
+  # Escuchar en IPv4 e IPv6 usando el puerto que da Railway
+  listen       ${PORT} default_server;
+  listen       [::]:${PORT} default_server;
+  servername  ;
+
+  root /usr/share/nginx/html;
+  index index.html;
+
+  # SPA fallback: rutas de Angular → index.html
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  # Archivos estáticos con caché
+  location ~* .(?:js|mjs|css|png|jpg|jpeg|gif|svg|ico|woff2?)$ {
+    try_files $uri =404;
+    expires 7d;
+    add_header Cache-Control "public";
+  }
+
+  # ---- (OPCIONAL) Proxy a tu backend interno de Railway para evitar CORS ----
+  # location /api/ {
+  #   proxy_set_header Host $host;
+  #   proxy_set_header X-Real-IP $remote_addr;
+  #   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  #   proxy_set_header X-Forwarded-Proto $scheme;
+  #   proxy_pass http://<nombre-del-service-backend>.railway.internal:8000/;
+  # }
+}

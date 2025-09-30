@@ -1,0 +1,5 @@
+<nav *ngIf="isLoggedIn">
+  <a routerLink="/notes">Notes</a>
+  <a routerLink="/categories">Categories</a>
+  <button (click)="logout()">Logout</button>
+</nav>
